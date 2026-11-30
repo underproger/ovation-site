@@ -290,6 +290,7 @@
       form.classList.add('is-sent');
       const done = form.querySelector('[data-done]');
       if (done) { done.setAttribute('tabindex', '-1'); done.focus(); }
+      form.dispatchEvent(new CustomEvent('ov:sent', { bubbles: true }));
     });
   });
 
@@ -445,6 +446,7 @@
 
   /* ---------- testimonials: one review at a time ---------- */
   document.querySelectorAll('.rv__slider').forEach((rv) => {
+    let auto = null;
     const slides = Array.from(rv.querySelectorAll('.rv__slide'));
     const dots = Array.from(rv.querySelectorAll('.rv__dot'));
     const count = rv.querySelector('.rv__count');
@@ -465,6 +467,7 @@
         if (k === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
       });
       if (count) count.textContent = (cur + 1) + ' / ' + slides.length;
+      if (auto) auto.reset();
     };
     rv.querySelectorAll('.rv__btn').forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.dir), Number(b.dataset.dir))));
     dots.forEach((d, k) => d.addEventListener('click', () => show(k)));
@@ -481,6 +484,39 @@
       if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
     }, { passive: true });
     stage.addEventListener('pointercancel', () => { x0 = null; });
+
+    // autoplay: the active dot fills up; pauses on hover, focus, off-screen and hidden tabs
+    if (!reduce && slides.length > 1) {
+      const DUR = 7000;
+      let remain = DUR, started = 0, timer = null, inView = false, hold = 0;
+      rv.style.setProperty('--rv-dur', DUR + 'ms');
+      rv.classList.add('rv--auto');
+      const paused = () => hold > 0 || !inView || document.hidden;
+      const sync = () => rv.classList.toggle('is-paused', paused());
+      const arm = () => { sync(); if (timer || paused()) return; started = performance.now(); timer = setTimeout(() => { timer = null; show(cur + 1, 1); }, remain); };
+      const halt = () => { sync(); if (!timer) return; clearTimeout(timer); timer = null; remain = Math.max(0, remain - (performance.now() - started)); };
+      auto = {
+        reset() {
+          if (timer) { clearTimeout(timer); timer = null; }
+          remain = DUR;
+          dots.forEach((d) => { d.classList.remove('is-run'); void d.offsetWidth; });
+          if (dots[cur]) dots[cur].classList.add('is-run');
+          arm();
+        },
+      };
+      const pause = () => { hold++; halt(); };
+      const resume = () => { hold = Math.max(0, hold - 1); arm(); };
+      rv.addEventListener('pointerenter', pause);
+      rv.addEventListener('pointerleave', resume);
+      rv.addEventListener('focusin', pause);
+      rv.addEventListener('focusout', resume);
+      document.addEventListener('visibilitychange', () => (document.hidden ? halt() : arm()));
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((en) => { inView = en[0].isIntersecting; if (inView) arm(); else halt(); }, { threshold: 0.4 }).observe(rv);
+      } else inView = true;
+      if (dots[cur]) dots[cur].classList.add('is-run');
+      arm();
+    }
   });
 
   /* ---------- reduced motion: stop SVG path animations ---------- */

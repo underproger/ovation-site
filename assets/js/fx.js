@@ -25,19 +25,6 @@
     els.forEach((el) => io.observe(el));
   };
 
-  /* ---------- 1. scroll progress line ---------- */
-  const bar = document.createElement('div');
-  bar.className = 'fx-progress';
-  bar.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(bar);
-  const setProgress = frame(() => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.transform = 'scaleX(' + (max > 0 ? clamp(window.scrollY / max, 0, 1) : 0) + ')';
-  });
-  window.addEventListener('scroll', setProgress, { passive: true });
-  window.addEventListener('resize', setProgress);
-  setProgress();
-
   /* ---------- 2. headings rise in word by word ---------- */
   if (!reduce) {
     const heads = $$('main .h2, .shiftx__title, .cta__title');

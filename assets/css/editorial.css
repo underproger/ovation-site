@@ -576,7 +576,7 @@ body{background:var(--base)}
 .rv__slide>*{position:relative}
 .rv__mark{grid-area:mark;display:grid;place-items:center;width:clamp(56px,4.4vw,74px);aspect-ratio:1;border-radius:50%;background:#EFE8FD;color:#6D28D9;font:700 clamp(40px,3.4vw,56px)/1 var(--f-logo);padding-top:.28em;margin-bottom:clamp(18px,2vw,34px)}
 .rv__quote{grid-area:quote;margin:0}
-.rv__quote p{margin:0;font:400 clamp(28px,3.1vw,56px)/1.14 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
+.rv__quote p{margin:0;font:500 clamp(22px,2.15vw,38px)/1.3 var(--f-display);letter-spacing:-.022em;color:var(--ink);text-wrap:pretty}
 .rv__quote em{font-style:normal;color:#6D28D9}
 .rv__who{grid-area:who;display:flex;align-items:center;gap:clamp(14px,1.4vw,24px);margin-top:clamp(24px,2.6vw,44px)}
 .rv__avatar{display:grid;place-items:center;flex:0 0 auto;width:clamp(56px,4.4vw,72px);aspect-ratio:1;border-radius:50%;background:#EFE8FD;color:#6D28D9}
@@ -886,3 +886,22 @@ body{background:var(--base)}
 @media(max-width:900px){.site-footer__hand{display:none}.encore{flex:1 1 100%;max-width:none}}
 @media(max-width:420px){.encore__field{flex-wrap:wrap;border-radius:22px;background:transparent;box-shadow:none;padding:0;gap:10px}.encore__field input{background:#fff;flex:1 1 100%}.encore__btn{flex:1 1 100%}}
 @media(max-width:480px){.site-footer__cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}.site-footer__cols ul{font-size:15px}.site-footer__legal{flex-direction:column;align-items:flex-start}}
+
+/* ---------- back to top: arrow inside a scroll-progress ring ---------- */
+.to-top{position:fixed;right:clamp(14px,1.8vw,30px);bottom:clamp(14px,1.8vw,30px);z-index:78;width:58px;height:58px;padding:0;border:0;border-radius:50%;
+ display:grid;place-items:center;background:rgba(255,255,255,.9);color:#6D28D9;cursor:pointer;
+ box-shadow:0 16px 36px rgba(76,29,149,.2),0 2px 6px rgba(76,29,149,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+ opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s,background-color .25s,color .25s}
+.to-top.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s,background-color .25s,color .25s}
+.to-top[hidden]{display:none}
+.to-top__ring{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg;overflow:visible}
+.to-top__track{fill:none;stroke:#EDE6FD;stroke-width:3.2}
+.to-top__bar{fill:none;stroke:url(#tt-grad);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .12s linear}
+.to-top__arrow{position:relative;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.to-top:hover{background:#6D28D9;color:#fff}
+.to-top:hover .to-top__track{stroke:rgba(255,255,255,.22)}
+.to-top:hover .to-top__bar{stroke:#fff}
+.to-top:focus-visible{outline:3px solid #8B5CF6;outline-offset:3px}
+body.no-scroll .to-top{opacity:0;visibility:hidden}
+@media(max-width:600px){.to-top{width:50px;height:50px}.to-top__arrow{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){.to-top,.to-top.is-on{transform:none;transition:opacity .2s,visibility 0s}.to-top__bar{transition:none}}

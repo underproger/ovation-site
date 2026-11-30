@@ -522,6 +522,63 @@
   /* ---------- reduced motion: stop SVG path animations ---------- */
   if (reduce) document.querySelectorAll('animateMotion').forEach((a) => a.parentElement.remove());
 
+  /* ---------- trust marquee: enough copies for any screen width, seamless loop ---------- */
+  if (!reduce) {
+    document.querySelectorAll('.trust--marquee').forEach((box) => {
+      const track = box.querySelector('.marquee');
+      const first = track && track.querySelector('ul');
+      if (!first) return;
+      const fit = () => {
+        track.querySelectorAll('ul[data-clone]').forEach((u) => u.remove());
+        let uls = track.querySelectorAll('ul');
+        const unit = uls.length > 1 ? uls[1].getBoundingClientRect().left - first.getBoundingClientRect().left : first.getBoundingClientRect().width;
+        if (unit < 50) return;
+        const need = Math.ceil(box.clientWidth / unit) + 1;
+        for (let n = uls.length; n < need; n++) {
+          const c = first.cloneNode(true);
+          c.setAttribute('aria-hidden', 'true');
+          c.setAttribute('data-clone', '');
+          track.appendChild(c);
+        }
+        track.style.setProperty('--mq-shift', unit.toFixed(2) + 'px');
+        track.style.setProperty('--mq-dur', (unit / 32).toFixed(1) + 's');
+        track.classList.add('is-fit');
+      };
+      fit();
+      let lastW = box.clientWidth;
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(() => { if (Math.abs(box.clientWidth - lastW) > 1) { lastW = box.clientWidth; fit(); } }).observe(box);
+      }
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    });
+  }
+
+  /* ---------- back to top, with the scroll progress as a ring ---------- */
+  const toTop = document.querySelector('.to-top');
+  if (toTop) {
+    toTop.hidden = false;
+    const ring = toTop.querySelector('.to-top__bar');
+    let queued = false;
+    const paint = () => {
+      queued = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const y = window.scrollY || document.documentElement.scrollTop;
+      const pct = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      ring.style.strokeDashoffset = (100 - pct * 100).toFixed(2);
+      toTop.classList.toggle('is-on', y > Math.min(600, window.innerHeight * 0.75));
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    paint();
+    toTop.addEventListener('click', () => {
+      if (lenis) lenis.scrollTo(0, { duration: 1.1 });
+      else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      const home = document.querySelector('.site-header a');
+      if (home) home.focus({ preventScroll: true });
+    });
+  }
+
   window.__ovReady = true;
   root.classList.remove('reveal-all');
 }

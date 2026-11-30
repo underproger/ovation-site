@@ -53,6 +53,8 @@ html.lenis,html.lenis body{height:auto}
 .trust--marquee li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lav);flex:0 0 auto}
 .trust--marquee li:first-child::before{display:block}
 @keyframes marquee{to{transform:translateX(-50%)}}
+.marquee.is-fit{animation:mq var(--mq-dur,40s) linear infinite}
+@keyframes mq{to{transform:translateX(calc(-1 * var(--mq-shift,50%)))}}
 
 /* ---------- small illustrations in cards ---------- */
 .mini{position:relative;height:136px;border-radius:14px;background:var(--lav-bg2);margin-bottom:10px;overflow:hidden;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px}

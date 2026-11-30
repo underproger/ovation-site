@@ -160,7 +160,7 @@ a.card:hover .more{color:#4C10B0;gap:10px}
  background:linear-gradient(135deg,#5B16D6,#8B5CF6 55%,#14B8A6);-webkit-background-clip:text;background-clip:text;color:transparent!important;padding-bottom:.04em}
 .card .result__num+.h3{margin-top:-4px}
 .card .quote{border-radius:18px;background:#FBF9FF;border:1px solid #ECE6F8}
-.card .quote blockquote{font-family:var(--f-serif)}
+.card .quote blockquote{font:500 clamp(17px,1.3vw,21px)/1.45 var(--f-display);letter-spacing:-.015em}
 
 /* audit landing: the hero form gets the same glass look as the CTA form */
 .form--hero{background:rgba(255,255,255,.6);border:1.5px solid #E3DAF7;border-radius:clamp(22px,1.8vw,30px);padding:clamp(22px,2.2vw,36px);

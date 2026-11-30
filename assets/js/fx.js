@@ -89,7 +89,7 @@
 
   /* ---------- 3. cursor spotlight on cards ---------- */
   if (fine) {
-    $$('.why-card, .pl, .wcard, .inp, .inf, .gcard, .rv__slide, .cta--v2 .form, .encore, .fq__panel, .ptz .pl').forEach((el) => {
+    $$('.why-card, .pl, .wcard, .inp, .inf, .gcard, .rv__slide, .cta--v2 .form, .encore, .fq__panel, .card, .problem, .signal, .chat, .plan, .post, .definition, .angle, .process li, .report, .form--hero').forEach((el) => {
       if (el.classList.contains('fx-spot-host')) return;
       const s = document.createElement('span');
       s.className = 'fx-spot';

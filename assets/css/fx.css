@@ -23,8 +23,8 @@
  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(139,92,246,.85),rgba(139,92,246,0) 60%);
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .fx-spot-host:hover>.fx-spot{opacity:1}
-.pl--hot>.fx-spot,.gcard>.fx-spot,.site-footer .fx-spot{background:radial-gradient(460px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.12),rgba(255,255,255,0) 45%)}
-.pl--hot>.fx-spot::before,.gcard>.fx-spot::before,.site-footer .fx-spot::before{background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(216,203,255,.95),rgba(216,203,255,0) 60%)}
+.pl--hot>.fx-spot,.plan--featured>.fx-spot,.result-card>.fx-spot,.gcard>.fx-spot,.site-footer .fx-spot{background:radial-gradient(460px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.12),rgba(255,255,255,0) 45%)}
+.pl--hot>.fx-spot::before,.plan--featured>.fx-spot::before,.result-card>.fx-spot::before,.gcard>.fx-spot::before,.site-footer .fx-spot::before{background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(216,203,255,.95),rgba(216,203,255,0) 60%)}
 
 /* no tilt: the panel keeps its resting angle on hover */
 .inf:hover .inf__panel{transform:perspective(1100px) rotateY(-14deg) rotateX(6deg) rotate(-2deg)}
@@ -74,7 +74,7 @@
 
 /* pricing: the highlighted plan gets a slowly travelling light on its edge */
 @property --pl-ang{syntax:'<angle>';inherits:false;initial-value:0deg}
-.pl--hot::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1.5px;pointer-events:none;
+.pl--hot::before,.plan--featured::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1.5px;pointer-events:none;
  background:conic-gradient(from var(--pl-ang),rgba(196,181,253,0) 0deg,rgba(196,181,253,.95) 50deg,#5EEAD4 95deg,rgba(94,234,212,0) 150deg,rgba(196,181,253,0) 360deg);
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
  animation:plspin 6s linear infinite}
@@ -91,7 +91,7 @@
 .rv__dots{align-items:center}
 
 @media(prefers-reduced-motion:reduce){
- .pl--hot::before{animation:none;--pl-ang:40deg}
+ .pl--hot::before,.plan--featured::before{animation:none;--pl-ang:40deg}
  .fx-progress{display:none}
  .js .site-footer__hand,.js .site-footer__wave{clip-path:none;opacity:1;translate:none;transition:none}
 }

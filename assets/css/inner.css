@@ -150,10 +150,8 @@ a.card:hover .more{color:#4C10B0;gap:10px}
 .prose{max-width:820px;padding:clamp(24px,3vw,48px);background:rgba(255,255,255,.75);border:1px solid #ECE6F8;border-radius:clamp(20px,1.6vw,28px);box-shadow:0 22px 54px rgba(76,29,149,.05)}
 .prose h2{font:700 clamp(24px,2vw,32px)/1.15 var(--f-display);letter-spacing:-.02em}
 
-/* ---------- FAQ on inner pages: home look, sticky heading ---------- */
+/* ---------- FAQ on inner pages: home look ---------- */
 .fq--inner .fq__grid{align-items:start}
-.fq--inner .fq__left{position:sticky;top:calc(var(--hdr-s) + 40px)}
-@media(max-width:1000px){.fq--inner .fq__left{position:static}}
 
 /* case studies: the result number leads, like the home ledger */
 .card .result__num{margin:4px 0 0;font:700 clamp(54px,5vw,88px)/.95 var(--f-display);letter-spacing:-.045em;

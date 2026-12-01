@@ -27,7 +27,7 @@
 
   /* ---------- 2. headings rise in word by word ---------- */
   if (!reduce) {
-    const heads = $$('main .hero .h1, main .h2, .shiftx__title, .cta__title');
+    const heads = $$('main .h2, .shiftx__title, .cta__title');
     heads.forEach((h) => {
       const label = (h.innerText || h.textContent).replace(/\s+/g, ' ').trim();
       const box = document.createElement('span');

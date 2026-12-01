@@ -2,7 +2,7 @@
    VOICE: confident, premium, plain-spoken; senior people talking to buyers
    IDEA: the stage: applause ripples and a wave line that runs through every section break
    PICTURE: AI answer cards, report mocks and before/after chats, ripples behind heroes and CTAs
-   COLOUR and TYPE: white, deep purple #2D0B66, violet #7C3BED, teal #2DD4BF; Space Grotesk, Inter, Instrument Serif italic accents, Fraunces logo
+   COLOUR and TYPE: white, deep purple #2D0B66, violet #7C3BED, teal #2DD4BF; Space Grotesk, Inter, Fraunces logo
    LAYOUT: 1200px container, full-width bands: white, paper, beige, deep purple */
 
 :root{
@@ -15,7 +15,6 @@
   --paper:#F9F8F5;--beige:#F1EEE9;--line:#EEEBF3;--line-warm:#EFECE6;
   --f-display:'Space Grotesk',system-ui,sans-serif;
   --f-body:Inter,system-ui,-apple-system,sans-serif;
-  --f-serif:'Instrument Serif',Georgia,serif;
   --f-logo:Fraunces,Georgia,serif;
   --shadow:0 30px 80px rgba(76,29,149,.12);
 }
@@ -53,8 +52,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;text-wrap:balance
 .h1--md{font-size:clamp(38px,4.8vw,62px)}
 .h2{font-size:clamp(30px,3.6vw,48px);line-height:1.1;letter-spacing:-.6px}
 .h3{font-size:clamp(19px,1.6vw,22px);line-height:1.25;letter-spacing:-.2px}
-.serif{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:1.14em;letter-spacing:-.3px;color:var(--violet-d)}
-.section--deep .serif,.on-deep .serif{color:var(--lav)}
+.accent{background:linear-gradient(95deg,#6D28D9 0%,#8B5CF6 45%,#B794FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.section--deep .accent,.on-deep .accent{background:linear-gradient(95deg,#C4B5FD,#EDE9FE);-webkit-background-clip:text;background-clip:text;color:transparent}
 .eyebrow{display:block;font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--violet-d);margin-bottom:14px}
 .section--deep .eyebrow{color:var(--teal)}
 .pill-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--teal-bd);background:#F0FDFA;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--teal-d);margin-bottom:24px}
@@ -116,7 +115,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;text-wrap:balance
 .mono{flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:#F3EEFF;color:var(--violet-dd);font:700 13px var(--f-display);display:flex;align-items:center;justify-content:center}
 .promo{position:relative;overflow:hidden;background:var(--deep);background-image:radial-gradient(400px 260px at 0% 0%,rgba(124,59,237,.6),transparent 70%);color:#fff;border-radius:20px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .promo__title{font:700 26px/1.15 var(--f-display)}
-.promo__sub{margin-top:8px;font-family:var(--f-serif);font-style:italic;font-size:25px;color:var(--teal-l)}
+.promo__sub{margin-top:8px;font:600 20px/1.3 var(--f-display);letter-spacing:-.01em;color:var(--teal-l)}
 .promo .btn{align-self:flex-start;position:relative}
 .promo svg{position:absolute;right:-140px;bottom:-140px;width:400px;height:400px}
 .mega__special{background:var(--paper);border-radius:18px;padding:18px 20px 10px}
@@ -208,7 +207,7 @@ a.card:hover{border-color:var(--lav-bd);box-shadow:0 20px 50px rgba(76,29,149,.1
 .chip--teal{border-color:#DCEFEA;color:var(--teal-d)}
 .chip:hover{background:var(--lav-bg)}
 .note-line{margin-top:40px;font:600 clamp(19px,1.8vw,24px)/1.35 var(--f-display);color:var(--ink);max-width:820px}
-.note-line .serif{font-size:1.1em}
+
 
 /* platform tiles */
 .tile{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 12px;border:1px solid var(--line);border-radius:18px;background:#fff;text-align:center;font-weight:600;font-size:15px;transition:border-color .2s,box-shadow .2s,transform .2s}
@@ -265,7 +264,7 @@ a.card:hover{border-color:var(--lav-bd);box-shadow:0 20px 50px rgba(76,29,149,.1
 
 /* problems ("Sound familiar?") */
 .problem{background:#fff;border:1px solid var(--line-warm);border-radius:20px;padding:26px;display:flex;gap:14px;align-items:flex-start;font-size:17px;line-height:1.5;color:var(--text)}
-.problem::before{content:"“";font:400 48px/0.8 var(--f-serif);color:var(--violet);flex:0 0 auto}
+.problem::before{content:"“";font:700 48px/0.8 var(--f-display);color:var(--violet);flex:0 0 auto}
 
 /* AI angle */
 .angle{position:relative;overflow:hidden;background:var(--lav-bg);border:1px solid var(--lav-bd);border-radius:24px;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start}
@@ -280,7 +279,7 @@ a.card:hover{border-color:var(--lav-bd);box-shadow:0 20px 50px rgba(76,29,149,.1
 
 /* definition box */
 .definition{position:relative;background:#fff;border:1px solid var(--lav-bd);border-radius:24px;padding:clamp(28px,4vw,48px);box-shadow:var(--shadow);max-width:960px}
-.definition h2{font:400 clamp(30px,3.4vw,44px)/1.1 var(--f-serif);font-style:italic;color:var(--violet-d);margin-bottom:16px}
+.definition h2{font:700 clamp(30px,3.4vw,44px)/1.1 var(--f-display);letter-spacing:-.025em;color:var(--violet-d);margin-bottom:16px}
 .definition p{font-size:clamp(18px,1.7vw,21px);line-height:1.6;color:var(--ink)}
 
 /* numbered signals */
@@ -324,7 +323,7 @@ a.card:hover{border-color:var(--lav-bd);box-shadow:0 20px 50px rgba(76,29,149,.1
 
 /* testimonials */
 .quote{background:#fff;border:1px solid var(--line-warm);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:18px}
-.quote blockquote{margin:0;font:400 clamp(21px,1.9vw,25px)/1.35 var(--f-serif);color:var(--ink)}
+.quote blockquote{margin:0;font:500 clamp(18px,1.5vw,22px)/1.45 var(--f-display);letter-spacing:-.015em;color:var(--ink)}
 .quote blockquote::before{content:"“";display:block;font-size:64px;line-height:.6;color:var(--violet);margin-bottom:10px}
 .quote figcaption{margin-top:auto;font-size:14px;font-weight:600;color:var(--muted)}
 
@@ -408,7 +407,7 @@ a.card:hover{border-color:var(--lav-bd);box-shadow:0 20px 50px rgba(76,29,149,.1
 .site-footer__contact{margin-top:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--on-deep)}
 .site-footer__contact a{color:#fff;font-weight:500}
 .encore{flex:1 1 380px;max-width:460px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:26px}
-.encore h2{font:400 30px/1 var(--f-serif);font-style:italic}
+.encore h2{font:700 28px/1.08 var(--f-display);letter-spacing:-.025em}
 .encore p{margin:8px 0 16px;font-size:14px;line-height:1.55;color:var(--on-deep)}
 .encore__field{display:flex;gap:8px;flex-wrap:wrap;background:#fff;border-radius:999px;padding:5px}
 .encore__field input{flex:1 1 180px;border:0;background:transparent;padding:10px 14px;font:400 16px var(--f-body);color:var(--ink);min-height:44px;border-radius:999px}

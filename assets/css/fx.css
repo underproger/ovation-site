@@ -7,8 +7,8 @@
 .fx-w__i{display:inline-block;transform:translateY(108%) rotate(4deg);transform-origin:0 100%;opacity:0;filter:blur(8px);
  transition:transform 1s cubic-bezier(.2,.75,.15,1),opacity .7s ease,filter .8s ease;transition-delay:calc(var(--wi,0) * 55ms)}
 .fx-in .fx-w__i{transform:none;opacity:1;filter:blur(0)}
-.fx-w .serif,.fx-w .grad,.fx-w .mint{display:inline}
-.cta--v2 .cta__title .fx-w .serif{display:inline;font-size:1em}
+.fx-w .accent,.fx-w .grad,.fx-w .mint{display:inline}
+.cta--v2 .cta__title .fx-w .accent{display:inline}
 .cta--v2 .cta__title .fx-line{font-size:1.2em;line-height:.95}
 
 /* 3. cursor spotlight on cards */

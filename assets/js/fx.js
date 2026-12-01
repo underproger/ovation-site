@@ -59,7 +59,7 @@
         if (n.nodeType === 3) words(n.textContent, box);
         else if (n.nodeName === 'BR') box.appendChild(document.createElement('br'));
         else if (n.nodeType === 1 && n.children.length === 0) {
-          // accent spans (.grad, .serif, .mint): one clone per word so long accents can still wrap
+          // accent spans (.grad, .accent, .mint): one clone per word so long accents can still wrap
           const block = getComputedStyle(n).display === 'block';
           const host = block ? document.createElement('span') : box;
           if (block) { host.className = 'fx-line'; box.appendChild(host); }

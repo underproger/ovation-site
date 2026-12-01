@@ -28,7 +28,7 @@ body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opa
 .scribble path{fill:none;stroke:var(--teal);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:640;stroke-dashoffset:0}
 .js .scribble path{stroke-dashoffset:640;animation:ink 1.3s 1s cubic-bezier(.6,0,.2,1) forwards}
 @keyframes ink{to{stroke-dashoffset:0}}
-.claps{display:inline-block;width:.42em;height:.42em;margin-left:.06em;vertical-align:.62em;overflow:visible}
+.claps{display:inline-block;width:.42em;height:.42em;margin-left:.06em;vertical-align:baseline;position:relative;top:-.62em;overflow:visible}
 .claps path{fill:none;stroke:var(--teal);stroke-width:2.4;stroke-linecap:round}
 .js .claps{animation:pop .5s 2.1s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
@@ -171,7 +171,9 @@ body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opa
 }
 @media(max-width:520px){.orbit{max-width:300px}.orbit__node{font-size:12px;padding:8px 12px}}
 .hero .h1{font-size:clamp(44px,5.4vw,82px)}
-.hero .h1 .accent{padding-bottom:0}
+.hero .h1{line-height:.9}
+.hero .h1 .accent{padding-bottom:.2em;margin-bottom:-.2em}
+.hero .h1 .scribble>svg{bottom:.04em}
 .stamp{position:absolute;right:10px;bottom:10px;font-size:11px;padding:5px 10px}
 .bento__item:not(.bento__item--wide) .bento__vis{justify-content:center}
 .site-footer{background:var(--ink-deep)}

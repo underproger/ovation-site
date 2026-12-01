@@ -71,28 +71,88 @@
   });
   document.addEventListener('click', (e) => { if (!e.target.closest('.mega')) closeAll(); });
 
-  /* ---------- mobile menu ---------- */
+  /* ---------- mobile menu: full-screen sheet that opens as a circle from the burger ---------- */
   const burger = document.querySelector('.burger');
   const mobile = document.getElementById('mobile-nav');
-  const closeMobile = () => {
-    if (!burger || !mobile) return;
+  let mobileOpen = false;
+  let mobileTimer = 0;
+  let inerted = [];
+  const sheetFocusables = () => Array.from(mobile.querySelectorAll('a[href], button:not([disabled])'))
+    .filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+  const placeSheet = () => {
+    const r = burger.getBoundingClientRect();
+    mobile.style.setProperty('--ox', Math.round(r.left + r.width / 2) + 'px');
+    mobile.style.setProperty('--oy', Math.round(r.top + r.height / 2) + 'px');
+    const bar = document.querySelector('.site-header__bar');
+    if (bar) {
+      const b = bar.getBoundingClientRect();
+      mobile.style.setProperty('--bar-top', Math.round(b.top) + 'px');
+      mobile.style.setProperty('--bar-h', Math.round(b.height) + 'px');
+    }
+  };
+  const openMobile = () => {
+    if (!burger || !mobile || mobileOpen) return;
+    mobileOpen = true;
+    clearTimeout(mobileTimer);
+    closeAll();
+    placeSheet();
+    mobile.hidden = false;
+    mobile.scrollTop = 0;
+    void mobile.offsetWidth; // paint the closed state first, so the circle can grow from the burger
+    mobile.classList.add('is-open');
+    burger.setAttribute('aria-expanded', 'true');
+    burger.setAttribute('aria-label', 'Close menu');
+    document.body.classList.add('no-scroll');
+    inerted = Array.from(document.body.children).filter((el) => el !== mobile && !el.inert && el.tagName !== 'SCRIPT');
+    inerted.forEach((el) => { el.inert = true; });
+    if (lenis) lenis.stop();
+    const x = mobile.querySelector('.mnav__close');
+    if (x) x.focus({ preventScroll: true });
+  };
+  const closeMobile = (restoreFocus = true) => {
+    if (!burger || !mobile || !mobileOpen) return;
+    mobileOpen = false;
+    placeSheet();
+    mobile.classList.remove('is-open');
     burger.setAttribute('aria-expanded', 'false');
     burger.setAttribute('aria-label', 'Open menu');
-    mobile.classList.remove('is-open');
     document.body.classList.remove('no-scroll');
+    inerted.forEach((el) => { el.inert = false; });
+    inerted = [];
     if (lenis) lenis.start();
+    mobileTimer = setTimeout(() => {
+      mobile.hidden = true;
+      mobile.querySelectorAll('.mnav__link[aria-expanded]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    }, reduce ? 0 : 560);
+    if (restoreFocus) burger.focus({ preventScroll: true });
   };
   if (burger && mobile) {
-    burger.addEventListener('click', () => {
-      if (burger.getAttribute('aria-expanded') === 'true') { closeMobile(); return; }
-      burger.setAttribute('aria-expanded', 'true');
-      burger.setAttribute('aria-label', 'Close menu');
-      const hb = document.querySelector('.site-header__bar');
-      if (hb) mobile.style.top = Math.round(hb.getBoundingClientRect().bottom + 10) + 'px';
-      mobile.classList.add('is-open');
-      document.body.classList.add('no-scroll');
-      if (lenis) lenis.stop();
+    burger.addEventListener('click', () => { if (mobileOpen) closeMobile(); else openMobile(); });
+    const x = mobile.querySelector('.mnav__close');
+    if (x) x.addEventListener('click', () => closeMobile());
+    // accordions: one section open at a time
+    const accs = Array.from(mobile.querySelectorAll('.mnav__link[aria-controls]'));
+    accs.forEach((b) => b.addEventListener('click', () => {
+      const was = b.getAttribute('aria-expanded') === 'true';
+      accs.forEach((o) => o.setAttribute('aria-expanded', 'false'));
+      if (!was) b.setAttribute('aria-expanded', 'true');
+    }));
+    // keep Tab inside the open sheet
+    mobile.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const f = sheetFocusables();
+      if (!f.length) return;
+      const first = f[0];
+      const last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
+    mobile.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (a && a.getAttribute('href').charAt(0) === '#') closeMobile(false);
+    });
+    window.addEventListener('resize', () => { if (mobileOpen && window.innerWidth > 1080) closeMobile(false); });
+    window.addEventListener('pageshow', (e) => { if (e.persisted && mobileOpen) closeMobile(false); });
   }
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;

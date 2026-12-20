@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Цифры</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2D0B66">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#0E0A1F;--muted:#5B5670;--line:#E4DFEE;
+  --violet-d:#6B26D9;--lav:#C4B5FD;--lav-bg:#F5F0FF;
+  --deep:#2D0B66;--on-deep:#D9D2F0;--warn:#FFD479;
+  --ok:#B5F0C6;--ok-press:#9FE6B4;--ok-ink:#0A4A21;
+  /* в Space Grotesk нет кириллицы, поэтому им набраны только цифры */
+  --f-num:'Space Grotesk',system-ui,sans-serif;
+  --f-text:Inter,system-ui,-apple-system,sans-serif;
+  --gutter:max(20px,calc((100vw - 640px)/2));
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;padding-bottom:100px;background:#fff;color:var(--ink);font:16px/1.5 var(--f-text)}
+h1,p,ul{margin:0;padding:0}
+ul{list-style:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--violet-d);outline-offset:-3px}
+
+/* ввод */
+.entry{position:sticky;top:0;z-index:2;background:var(--deep);color:#fff;padding:20px var(--gutter) 14px}
+.entry__top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+h1{font-size:20px;line-height:1.3;font-weight:700}
+.total{color:var(--on-deep);font-size:15px;font-variant-numeric:tabular-nums}
+.form{display:flex;align-items:flex-end;gap:14px;margin-top:8px}
+.field{flex:1}
+.field label{display:block;color:var(--on-deep);font-size:14px}
+.field input{display:block;width:100%;height:60px;padding:0;border:0;border-bottom:3px solid var(--lav);border-radius:0;background:none;font:600 40px/1 var(--f-num);caret-color:var(--lav)}
+.field input:focus{outline:none;border-bottom-color:#fff}
+.field input[aria-invalid=true]{border-bottom-color:var(--warn)}
+.add{flex:none;height:52px;padding:0 24px;border:0;border-radius:999px;background:var(--lav);color:var(--ink);font-weight:600}
+.add:hover{background:#D6CBFE}
+.add:focus-visible{outline-color:#fff;outline-offset:3px}
+.msg{min-height:24px;margin-top:10px;font-size:15px;line-height:24px;font-weight:500;color:var(--warn);overflow-wrap:anywhere}
+
+/* список */
+.row{display:flex;align-items:stretch;border-bottom:1px solid var(--line);padding:0 calc(var(--gutter) - 12px) 0 0;scroll-margin:200px 0 100px;transition:background-color .18s}
+.row__mark{flex:1;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding:10px 12px 10px var(--gutter);border:0;background:none;text-align:left}
+.row__num{font:600 30px/1.15 var(--f-num);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.row__num--long{font-size:21px}
+.row__state{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;color:var(--violet-d)}
+.row__state svg{display:none}
+.row__del{flex:none;width:48px;display:grid;place-items:center;border:0;background:none;color:var(--muted)}
+.row.is-done{background:var(--ok);border-bottom-color:#93DBA8;color:var(--ok-ink)}
+.row.is-done .row__state,.row.is-done .row__del{color:var(--ok-ink)}
+.row.is-done .row__state svg{display:block}
+@media (hover:hover){
+  .row:hover{background:var(--lav-bg)}
+  .row.is-done:hover{background:var(--ok-press)}
+  .row__del:hover{color:#B42318}
+  .row.is-done .row__del:hover{color:#8A1A11}
+}
+.row.is-found{animation:found 1.6s ease-out}
+@keyframes found{0%,55%{box-shadow:inset 0 0 0 4px #F5A524}100%{box-shadow:inset 0 0 0 4px rgba(245,165,36,0)}}
+
+.empty{padding:40px var(--gutter);color:var(--muted)}
+
+/* отмена удаления */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:3;transform:translateX(-50%);display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 32px);padding:6px 6px 6px 20px;border-radius:14px;background:var(--ink);color:#fff;font-size:15px}
+.toast span{overflow-wrap:anywhere}
+.toast button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:none;color:var(--lav);font-weight:600}
+.toast button:hover{background:rgba(255,255,255,.1)}
+.toast button:focus-visible{outline-color:var(--lav)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.row{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="entry">
+    <div class="entry__top">
+      <h1>Цифры</h1>
+      <p class="total" id="total"></p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="field">
+        <label for="num">Новая цифра</label>
+        <input id="num" name="num" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-describedby="msg">
+      </div>
+      <button class="add" type="submit">Внести</button>
+    </form>
+    <p class="msg" id="msg" role="status"></p>
+  </div>
+  <ul class="list" id="list" aria-label="Внесённые цифры"></ul>
+  <p class="empty" id="empty" hidden>Список пуст. Внесите первую цифру.</p>
+</main>
+<div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button type="button" id="undo">Вернуть</button></div>
+<noscript><p class="empty">Для работы страницы включите JavaScript.</p></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORE = 'ovation-numbers';
+  var MAX_LEN = 40;
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('form'), input = $('num'), msg = $('msg'), list = $('list'),
+      empty = $('empty'), total = $('total'), toast = $('toast');
+
+  var items = [];            // [{v: '45', done: false}], новые сверху
+  var rows = new Map();      // ключ цифры -> <li>
+  var storageOk = true;
+  var removed = null, toastTimer = 0;
+
+  /* 45, 045 и 45,0 это одна и та же цифра. Сравниваем строки, чтобы длинные числа не теряли точность. */
+  function keyOf(v) {
+    var m = /^(-?)(\d+)(?:[.,](\d+))?$/.exec(v);
+    var whole = m[2].replace(/^0+(?=\d)/, '');
+    var frac = (m[3] || '').replace(/0+$/, '');
+    var body = whole + (frac ? '.' + frac : '');
+    return (body === '0' ? '' : m[1]) + body;
+  }
+
+  function parse(raw) {
+    var v = raw.trim().replace(/^[\u2212\u2013]/, '-');
+    if (!v) return { error: 'Введите цифру.' };
+    if (/\s/.test(v)) return { error: 'Вносите по одной цифре, без пробелов.' };
+    if (!/^-?\d+([.,]\d+)?$/.test(v)) return { error: 'Можно вносить только цифры.' };
+    if (v.length > MAX_LEN) return { error: 'Слишком длинно: не больше ' + MAX_LEN + ' знаков.' };
+    return { value: v };
+  }
+
+  function read() {
+    var raw;
+    try { raw = localStorage.getItem(STORE); } catch (e) { storageOk = false; }
+    if (!storageOk) return items;
+    try {
+      var seen = {};
+      return JSON.parse(raw || '[]').filter(function (it) {
+        if (!it || typeof it.v !== 'string' || parse(it.v).value !== it.v) return false;
+        var k = keyOf(it.v);
+        return seen[k] ? false : (seen[k] = true);
+      }).map(function (it) { return { v: it.v, done: !!it.done }; });
+    } catch (e) { return []; }
+  }
+
+  /* Перед каждой правкой берём свежий список: страница может быть открыта в двух вкладках. */
+  function change(fn) {
+    items = read();
+    fn();
+    try { if (storageOk) localStorage.setItem(STORE, JSON.stringify(items)); }
+    catch (e) { storageOk = false; }
+    render();
+    if (!storageOk) say('Браузер не сохраняет данные: после закрытия страницы список пропадёт.');
+  }
+
+  function indexOfKey(k) {
+    for (var i = 0; i < items.length; i++) if (keyOf(items[i].v) === k) return i;
+    return -1;
+  }
+
+  function say(text, invalid) {
+    msg.textContent = text || '';
+    if (invalid) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+
+  function makeRow(k) {
+    var li = document.createElement('li');
+    li.className = 'row';
+    li.innerHTML =
+      '<button type="button" class="row__mark"><span class="row__num"></span>' +
+      '<span class="row__state"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.6 3.6 7.4-8"/></svg><span></span></span></button>' +
+      '<button type="button" class="row__del"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>';
+    li.querySelector('.row__mark').addEventListener('click', function () { toggle(k); });
+    li.querySelector('.row__del').addEventListener('click', function () { remove(k); });
+    li.addEventListener('animationend', function () { li.classList.remove('is-found'); });
+    return li;
+  }
+
+  function render() {
+    var live = new Set(), done = 0;
+    items.forEach(function (it, i) {
+      var k = keyOf(it.v), li = rows.get(k);
+      if (!li) { li = makeRow(k); rows.set(k, li); }
+      live.add(k);
+      if (it.done) done++;
+      var num = li.querySelector('.row__num'), mark = li.querySelector('.row__mark');
+      num.textContent = it.v;
+      num.classList.toggle('row__num--long', it.v.length > 11);
+      li.classList.toggle('is-done', it.done);
+      li.querySelector('.row__state span').textContent = it.done ? 'Учтена' : 'Учесть';
+      mark.setAttribute('aria-pressed', String(it.done));
+      li.querySelector('.row__del').setAttribute('aria-label', 'Удалить ' + it.v);
+      if (list.children[i] !== li) list.insertBefore(li, list.children[i] || null);
+    });
+    rows.forEach(function (li, k) { if (!live.has(k)) { li.remove(); rows.delete(k); } });
+    empty.hidden = items.length > 0;
+    total.textContent = items.length ? 'Всего ' + items.length + ', учтено ' + done : '';
+  }
+
+  function add(raw) {
+    var p = parse(raw);
+    if (p.error) { say(p.error, true); return; }
+    var k = keyOf(p.value), at;
+    items = read();
+    at = indexOfKey(k);
+    if (at > -1) {
+      render();
+      say('Цифра ' + items[at].v + (items[at].done ? ' уже есть, она учтена.' : ' уже есть, она ещё не учтена.'), true);
+      input.select();
+      var li = rows.get(k);
+      li.classList.remove('is-found');
+      void li.offsetWidth;
+      li.classList.add('is-found');
+      li.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+    input.value = '';
+    say('');
+    change(function () { items.unshift({ v: p.value, done: false }); });
+    window.scrollTo(0, 0);
+  }
+
+  function toggle(k) {
+    change(function () {
+      var i = indexOfKey(k);
+      if (i > -1) items[i].done = !items[i].done;
+    });
+  }
+
+  function remove(k) {
+    var i = -1;
+    change(function () {
+      i = indexOfKey(k);
+      if (i > -1) removed = { item: items.splice(i, 1)[0], at: i };
+    });
+    if (i < 0) return;
+    say('');
+    $('toastText').textContent = 'Цифра ' + removed.item.v + ' удалена';
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 7000);
+    var next = list.children[Math.min(i, list.children.length - 1)];
+    if (next) next.querySelector('.row__del').focus({ preventScroll: true });
+  }
+
+  function hideToast() { toast.hidden = true; removed = null; }
+
+  $('undo').addEventListener('click', function () {
+    var r = removed;
+    clearTimeout(toastTimer);
+    hideToast();
+    if (!r) return;
+    change(function () {
+      if (indexOfKey(keyOf(r.item.v)) < 0) items.splice(Math.min(r.at, items.length), 0, r.item);
+    });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    add(input.value);
+    input.focus({ preventScroll: true });
+  });
+
+  input.addEventListener('input', function () { if (msg.textContent) say(''); });
+
+  /* Однострочное поле склеило бы вставленный столбик «12 / 15» в «1215». */
+  input.addEventListener('paste', function (e) {
+    var text = (e.clipboardData && e.clipboardData.getData('text') || '').trim();
+    if (/[\r\n\t]/.test(text)) { e.preventDefault(); say('Вносите по одной цифре, без пробелов.', true); }
+  });
+
+  window.addEventListener('storage', function (e) {
+    if (e.key === STORE || e.key === null) { items = read(); render(); }
+  });
+
+  items = read();
+  render();
+  if (matchMedia('(hover: hover)').matches) input.focus();
+})();
+</script>
+</body>
+</html>
